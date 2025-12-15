@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diogo Camarão | Piloto de Corrida - Patrocínios</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@600;700&family=Roboto+Condensed:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --preto: #000000;
+            --preto-light: #1a1a1a;
+            --cinza-escuro: #333333;
+            --vermelho: #c41e3a;
+            --vermelho-hover: #ff0000;
+            --branco: #ffffff;
+            --off-white: #f0f0f0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Roboto Condensed', sans-serif;
+            background-color: var(--preto);
+            color: var(--off-white);
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid var(--vermelho);
+        }
+
+        .navbar.scrolled {
+            padding: 0.5rem 5%;
+            box-shadow: 0 4px 20px rgba(196, 30, 58, 0.3);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--vermelho);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--off-white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--vermelho);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--vermelho);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--vermelho);
+            transition: 0.3s;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url('https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=1920&q=80') center/cover;
+            animation: zoomEffect 20s ease infinite alternate;
+            z-index: -2;
+        }
+
+        @keyframes zoomEffect {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent, rgba(0, 0, 0, 0.8));
+            z-index: -1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--branco);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px rgba(196, 30, 58, 0.8), 0 0 60px rgba(196, 30, 58, 0.4);
+        }
+
+        .hero-subtitle {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.5rem;
+            color: var(--off-white);
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: linear-gradient(135deg, var(--vermelho) 0%, var(--vermelho-hover) 100%);
+            color: var(--branco);
+            padding: 1.2rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 30px rgba(196, 30, 58, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.4s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(255, 0, 0, 0.7);
+        }
+
+        .cta-secondary {
+            background: transparent;
+            border: 3px solid var(--branco);
+        }
+
+        .cta-secondary:hover {
+            background: var(--branco);
+            color: var(--preto);
+        }
+
+        /* SECTION GENERAL */
+        section {
+            padding: 100px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            color: var(--vermelho);
+            text-align: center;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--vermelho), transparent);
+        }
+
+        /* SOBRE */
+        .sobre {
+            background: var(--preto-light);
+        }
+
+        .sobre-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .sobre-image {
+            width: 100%;
+            height: 500px;
+            background: 
+                linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+                url('https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=800&q=80') center/cover;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(196, 30, 58, 0.3);
+            position: relative;
+        }
+
+        .sobre-text h3 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2rem;
+            color: var(--branco);
+            margin-bottom: 1.5rem;
+        }
+
+        .sobre-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--off-white);
+            margin-bottom: 1rem;
+        }
+
+        .sobre-highlight {
+            background: var(--preto);
+            padding: 1.5rem;
+            border-left: 4px solid var(--vermelho);
+            margin: 2rem 0;
+            font-style: italic;
+            color: var(--vermelho);
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-box {
+            background: var(--preto);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid var(--vermelho);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            color: var(--vermelho);
+            font-weight: 900;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--off-white);
+            margin-top: 0.5rem;
+        }
+
+        /* GALERIA */
+        .galeria {
+            background: var(--preto);
+        }
+
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .galeria-item {
+            height: 350px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .galeria-item-1 {
+            background-image: url('https://images.unsplash.com/photo-1558980664-3a031cf67ea8?w=800&q=80');
+        }
+
+        .galeria-item-2 {
+            background-image: url('https://images.unsplash.com/photo-1558980663-3685c1d673c4?w=800&q=80');
+        }
+
+        .galeria-item-3 {
+            background-image: url('https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=800&q=80');
+        }
+
+        .galeria-item-4 {
+            background-image: url('https://images.unsplash.com/photo-1558981852-426c6c22a060?w=800&q=80');
+        }
+
+        .galeria-item-5 {
+            background-image: url('https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?w=800&q=80');
+        }
+
+        .galeria-item-6 {
+            background-image: url('https://images.unsplash.com/photo-1558980664-10e7170b5df9?w=800&q=80');
+        }
+
+        .galeria-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 50px rgba(196, 30, 58, 0.6);
+        }
+
+        .galeria-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.95));
+            padding: 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+
+        .galeria-item:hover .galeria-overlay {
+            transform: translateY(0);
+        }
+
+        .galeria-caption {
+            color: var(--branco);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* LIGHTBOX */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 0 50px rgba(196, 30, 58, 0.5);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            font-size: 3rem;
+            color: var(--branco);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lightbox-close:hover {
+            color: var(--vermelho);
+            transform: rotate(90deg);
+        }
+
+        /* RESULTADOS */
+        .resultados {
+            background: var(--preto-light);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: var(--vermelho);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: auto;
+            margin-left: 0;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: auto;
+            margin-right: 0;
+            text-align: left;
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: var(--preto);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid var(--vermelho);
+            position: relative;
+        }
+
+        .timeline-year {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--vermelho);
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            color: var(--branco);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .timeline-desc {
+            color: var(--off-white);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* PATROCÍNIO */
+        .patrocinio {
+            background: var(--preto);
+        }
+
+        .patrocinio-intro {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto 4rem;
+            font-size: 1.2rem;
+            color: var(--off-white);
+            line-height: 1.8;
+        }
+
+        .patrocinio-intro h3 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2rem;
+            color: var(--vermelho);
+            margin-bottom: 1.5rem;
+        }
+
+        .beneficios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .beneficio-card {
+            background: var(--preto-light);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.4s ease;
+        }
+
+        .beneficio-card:hover {
+            border-color: var(--vermelho);
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(196, 30, 58, 0.4);
+        }
+
+        .beneficio-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .beneficio-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.3rem;
+            color: var(--vermelho);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .beneficio-desc {
+            color: var(--off-white);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .niveis {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .nivel-card {
+            background: linear-gradient(135deg, var(--preto-light), var(--preto));
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 3px solid;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nivel-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(196, 30, 58, 0.1);
+            transition: left 0.5s ease;
+        }
+
+        .nivel-card:hover::before {
+            left: 100%;
+        }
+
+        .nivel-bronze { border-color: #cd7f32; }
+        .nivel-prata { border-color: #c0c0c0; }
+        .nivel-ouro { border-color: #ffd700; }
+        .nivel-principal { border-color: var(--vermelho); box-shadow: 0 0 40px rgba(196, 30, 58, 0.5); }
+
+        .nivel-card:hover {
+            transform: scale(1.05);
+        }
+
+        .nivel-nome {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .nivel-bronze .nivel-nome { color: #cd7f32; }
+        .nivel-prata .nivel-nome { color: #c0c0c0; }
+        .nivel-ouro .nivel-nome { color: #ffd700; }
+        .nivel-principal .nivel-nome { color: var(--vermelho); }
+
+        .nivel-valor {
+            font-size: 1.5rem;
+            color: var(--branco);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .nivel-beneficios {
+            list-style: none;
+            text-align: left;
+            color: var(--off-white);
+            line-height: 2;
+        }
+
+        .nivel-beneficios li::before {
+            content: '✓ ';
+            color: var(--vermelho);
+            font-weight: 900;
+            margin-right: 0.5rem;
+        }
+
+        /* FORMULÁRIO */
+        .form-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--preto-light);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 2px solid var(--vermelho);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--branco);
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: var(--preto);
+            border: 2px solid var(--cinza-escuro);
+            border-radius: 10px;
+            color: var(--branco);
+            font-size: 1rem;
+            font-family: 'Roboto Condensed', sans-serif;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--vermelho);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--vermelho), var(--vermelho-hover));
+            color: var(--branco);
+            padding: 1.2rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(255, 0, 0, 0.6);
+        }
+
+        /* CONTATO */
+        .contato {
+            background: var(--preto-light);
+            text-align: center;
+        }
+
+        .contato-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .contato-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.2rem;
+            color: var(--off-white);
+        }
+
+        .contato-icon {
+            font-size: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .social-link {
+            width: 70px;
+            height: 70px;
+            background: var(--preto);
+            border: 3px solid var(--vermelho);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--vermelho);
+            text-decoration: none;
+            transition: all 0.4s ease;
+        }
+
+        .social-link:hover {
+            background: var(--vermelho);
+            color: var(--branco);
+            transform: scale(1.2) rotate(360deg);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--branco);
+            text-decoration: none;
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5);
+            z-index: 999;
+            transition: all 0.4s ease;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5);
+            }
+            50% {
+                transform: scale(1.1);
+                box-shadow: 0 12px 40px rgba(37, 211, 102, 0.8);
+            }
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.15);
+            box-shadow: 0 12px 40px rgba(37, 211, 102, 0.8);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--preto);
+            padding: 3rem 5%;
+            border-top: 2px solid var(--vermelho);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-section h4 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.5rem;
+            color: var(--vermelho);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: var(--off-white);
+            line-height: 1.8;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--vermelho);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--cinza-escuro);
+            color: var(--off-white);
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 968px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background: rgba(0, 0, 0, 0.98);
+                width: 100%;
+                padding: 2rem;
+                transition: right 0.4s ease;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .sobre-content {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 0;
+            }
+
+            .timeline-content {
+                width: 90%;
+                margin-left: 2rem !important;
+                text-align: left !important;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .galeria-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+
+            .cta-button {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 60px 5%;
+            }
+
+            .whatsapp-float {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+            }
+        }
+
+        /* ANIMAÇÕES DE SCROLL */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- WHATSAPP FLUTUANTE -->
+    <a href="https://wa.me/5531999999999?text=Olá%20Diogo!%20Gostaria%20de%20conversar%20sobre%20patrocínio." class="whatsapp-float" target="_blank" title="Fale conosco no WhatsApp">
+        📱
+    </a>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">DC RACING</div>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero">Início</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#galeria">Galeria</a></li>
+                <li><a href="#resultados">Resultados</a></li>
+                <li><a href="#patrocinio">Patrocínio</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Diogo Camarão | Piloto de Corrida</h1>
+            <p class="hero-subtitle">Velocidade. Precisão. Vitória. Em busca de parceiros para dominar as pistas.</p>
+            <div class="cta-buttons">
+                <a href="#patrocinio" class="cta-button">🏆 Torne-se Patrocinador</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="sobre fade-in" id="sobre">
+        <h2 class="section-title">O Piloto</h2>
+        <div class="sobre-content">
+            <div class="sobre-image"></div>
+            <div class="sobre-text">
+                <h3>Diogo Camarão - Paixão em Alta Velocidade</h3>
+                <p>O motociclismo de corrida não é apenas um esporte - é uma arte de precisão milimétrica combinada com coragem absoluta. Cada curva, cada ultrapassagem, cada décimo de segundo conquistado representa horas de dedicação, treino intenso e paixão inabalável.</p>
+                
+                <p>Diogo Camarão representa essa nova geração de pilotos brasileiros: técnico, disciplinado e obcecado por performance. Com sua superbike preta, ele não apenas compete - ele estuda cada traçado, analisa cada telemetria e aperfeiçoa cada movimento para extrair o máximo da máquina e de si mesmo.</p>
+
+                <div class="sobre-highlight">
+                    "Não é só sobre ser rápido. É sobre ser consistente, inteligente e estar sempre evoluindo. Cada volta é uma nova oportunidade de ser melhor." - Diogo Camarão
+                </div>
+
+                <p><strong>Por que patrocinar um piloto iniciante?</strong> Porque é nesse momento que se constrói uma parceria verdadeira. Empresas que apoiam talentos em ascensão não são apenas patrocinadoras - tornam-se parte da história de sucesso. Visibilidade crescente, engajamento autêntico nas redes sociais e uma conexão real com o público apaixonado por motorsport.</p>
+                
+                <div class="stats">
+                    <div class="stat-box">
+                        <div class="stat-number">2026</div>
+                        <div class="stat-label">Meta: Campeonato Nacional</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">1000+</div>
+                        <div class="stat-label">Km em Treinos</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Comprometimento</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section class="galeria fade-in" id="galeria">
+        <h2 class="section-title">Galeria</h2>
+        <div class="galeria-grid">
+            <div class="galeria-item galeria-item-1" onclick="openLightbox('https://images.unsplash.com/photo-1558980664-3a031cf67ea8?w=1920&q=80')">
+                <div class="galeria-overlay">
+                    <p class="galeria-caption">🏍️ Knee Down - Técnica Perfeita</p>
+                </div>
+            </div>
+            <div class="galeria-item galeria-item-2" onclick="openLightbox('https://images.unsplash.com/photo-1558980663-3685c1d673c4?w=1920&q=80')">
+                <div class="galeria-overlay">
+                    <p class="galeria-caption">⚡ Aceleração Total na Reta</p>
+                </div>
+            </div>
+            <div class="galeria-item galeria-item-3" onclick="openLightbox('https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=1920&q=80')">
+                <div class="galeria-overlay">
+                    <p class="galeria-caption">🏁 Superbike Preta em Ação</p>
+                </div>
+            </div>
+            <div class="galeria-item galeria-item-4" onclick="openLightbox('https://images.unsplash.com/photo-1558981852-426c6c22a060?w=1920&q=80')">
+                <div class="galeria-overlay">
+                    <p class="galeria-caption">🔥 Close-up: Máquina de Competição</p>
+                </div>
+            </div>
+            <div class="galeria-item galeria-item-5" onclick="openLightbox('https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?w=1920&q=80')">
+                <div class="galeria-overlay">
+                    <p class="galeria-caption">🌃 Treino Noturno - Foco Total</p>
+                </div>
+            </div>
+            <div class="galeria-item galeria-item-6" onclick="openLightbox('https://images.unsplash.com/photo-1558980664-10e7170b5df9?w=1920&q=80')">
+                <div class="galeria-overlay">
+                    <p class="galeria-caption">💨 Velocidade Pura</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">✕</span>
+        <img class="lightbox-content" id="lightboxImg" alt="Imagem ampliada">
+    </div>
+
+    <!-- RESULTADOS -->
+    <section class="resultados fade-in" id="resultados">
+        <h2 class="section-title">Resultados e Trajetória</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">2025 - Início</div>
+                    <div class="timeline-title">Primeiros Treinos Oficiais</div>
+                    <p class="timeline-desc">Início dos treinos sistemáticos em pista. Foco intenso em técnica de pilotagem, traçado de curvas e controle da moto. Redução de 5 segundos no tempo de volta em apenas 2 meses de dedicação.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">2025 - Evolução</div>
+                    <div class="timeline-title">Domínio da Superbike Preta</div>
+                    <p class="timeline-desc">Adaptação completa à máquina. Aperfeiçoamento do knee down em curvas de alta velocidade. Consistência nos tempos de volta alcançada.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">2025 - Atual</div>
+                    <div class="timeline-title">Preparação Competitiva</div>
+                    <p class="timeline-desc">Fase de preparação física e mental intensiva. Análise de telemetria e vídeos. Meta: estar 100% pronto para estreia em competições oficiais.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-year">2026 - Meta</div>
+                    <div class="timeline-title">Estreia em Campeonato Nacional</div>
+                    <p class="timeline-desc">Objetivo: competir no campeonato brasileiro de superbike. Busca por pódios e reconhecimento no cenário nacional de motociclismo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PATROCÍNIO -->
+    <section class="patrocinio fade-in" id="patrocinio">
+        <h2 class="section-title">Seja um Patrocinador</h2>
+        <div class="patrocinio-intro">
+            <h3>Por que investir em Diogo Camarão?</h3>
+            <p>Patrocinar um atleta de motorsport vai muito além de colocar uma logo na moto. É associar sua marca a valores como velocidade, precisão, tecnologia e determinação. É conectar-se com um público engajado, apaixonado e fiel. É fazer parte de uma jornada de conquistas e crescimento exponencial.</p>
+            <p>O momento é agora - quando o investimento faz diferença real e a parceria se torna autêntica.</p>
+        </div>
+
+        <h3 style="text-align: center; color: var(--vermelho); font-family: 'Rajdhani', sans-serif; font-size: 2rem; margin-bottom: 2rem;">Benefícios de Patrocinar</h3>
+        <div class="beneficios">
+            <div class="beneficio-card">
+                <div class="beneficio-icon">📱</div>
+                <div class="beneficio-title">Visibilidade Digital</div>
+                <p class="beneficio-desc">Exposição em redes sociais com conteúdo constante: treinos, bastidores, competições. Posts dedicados aos parceiros com alto engajamento.</p>
+            </div>
+            <div class="beneficio-card">
+                <div class="beneficio-icon">🏍️</div>
+                <div class="beneficio-title">Branding na Moto</div>
+                <p class="beneficio-desc">Adesivos e logos estrategicamente posicionados na superbike preta - visibilidade em fotos, vídeos e eventos.</p>
+            </div>
+            <div class="beneficio-card">
+                <div class="beneficio-icon">👕</div>
+                <div class="beneficio-title">Uniformes e Equipamentos</div>
+                <p class="beneficio-desc">Marca presente no macacão, capacete e todos os equipamentos de pilotagem. Exposição máxima em cada aparição.</p>
+            </div>
+            <div class="beneficio-card">
+                <div class="beneficio-icon">🎬</div>
+                <div class="beneficio-title">Conteúdo Exclusivo</div>
+                <p class="beneficio-desc">Acesso a material audiovisual de alta qualidade para uso nas campanhas da sua empresa. Co-marketing estratégico.</p>
+            </div>
+            <div class="beneficio-card">
+                <div class="beneficio-icon">🏆</div>
+                <div class="beneficio-title">Eventos e Ativações</div>
+                <p class="beneficio-desc">Presença do piloto e da moto em eventos corporativos, lançamentos de produtos e ações de marketing da sua marca.</p>
+            </div>
+            <div class="beneficio-card">
+                <div class="beneficio-icon">🎯</div>
+                <div class="beneficio-title">ROI Comprovado</div>
+                <p class="beneficio-desc">Relatórios mensais de exposição, alcance nas redes sociais e resultados em pista. Transparência total no investimento.</p>
+            </div>
+        </div>
+
+        <h3 style="text-align: center; color: var(--vermelho); font-family: 'Rajdhani', sans-serif; font-size: 2rem; margin: 4rem 0 2rem;">Níveis de Patrocínio</h3>
+        <div class="niveis">
+            <div class="nivel-card nivel-bronze">
+                <div class="nivel-nome">Bronze</div>
+                <div class="nivel-valor">R$ 500/mês</div>
+                <ul class="nivel-beneficios">
+                    <li>Logo pequeno na moto</li>
+                    <li>Menção nas redes sociais</li>
+                    <li>1 post dedicado por mês</li>
+                    <li>Relatório trimestral</li>
+                </ul>
+            </div>
+            <div class="nivel-card nivel-prata">
+                <div class="nivel-nome">Prata</div>
+                <div class="nivel-valor">R$ 1.500/mês</div>
+                <ul class="nivel-beneficios">
+                    <li>Logo médio na moto</li>
+                    <li>Logo no macacão</li>
+                    <li>2 posts dedicados por mês</li>
+                    <li>Participação em 1 evento</li>
+                    <li>Relatório mensal</li>
+                </ul>
+            </div>
+            <div class="nivel-card nivel-ouro">
+                <div class="nivel-nome">Ouro</div>
+                <div class="nivel-valor">R$ 5.000/mês</div>
+                <ul class="nivel-beneficios">
+                    <li>Logo grande na moto</li>
+                    <li>Logo destaque no macacão</li>
+                    <li>4 posts dedicados por mês</li>
+                    <li>Conteúdo exclusivo quinzenal</li>
+                    <li>Participação em 2 eventos</li>
+                    <li>Relatórios semanais</li>
+                </ul>
+            </div>
+            <div class="nivel-card nivel-principal">
+                <div class="nivel-nome">Principal</div>
+                <div class="nivel-valor">A Combinar</div>
+                <ul class="nivel-beneficios">
+                    <li>Patrocínio master exclusivo</li>
+                    <li>Logo principal na moto</li>
+                    <li>Nome no capacete</li>
+                    <li>Conteúdo ilimitado</li>
+                    <li>Ativações personalizadas</li>
+                    <li>Presença em todos eventos</li>
+                    <li>Estratégia de marketing conjunta</li>
+                </ul>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- CONTATO -->
+    <section class="contato fade-in" id="contato">
+        <h2 class="section-title">Contato</h2>
+        <div class="contato-info">
+            <div class="contato-item">
+                <span class="contato-icon">📧</span>
+                <span>diogo.camarao@racing.com</span>
+            </div>
+            <div class="contato-item">
+                <span class="contato-icon">📱</span>
+                <span>(31) 99999-9999</span>
+            </div>
+            <div class="contato-item">
+                <span class="contato-icon">📍</span>
+                <span>Belo Horizonte, MG</span>
+            </div>
+        </div>
+
+        <div class="social-links">
+            <a href="https://instagram.com/diogocamarao" class="social-link" target="_blank" title="Instagram">📷</a>
+            <a href="https://facebook.com/diogocamarao" class="social-link" target="_blank" title="Facebook">👍</a>
+            <a href="https://youtube.com/@diogocamarao" class="social-link" target="_blank" title="YouTube">📺</a>
+            <a href="https://wa.me/5531999999999" class="social-link" target="_blank" title="WhatsApp">📱</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Diogo Camarão Racing</h4>
+                <p>Piloto profissional de motociclismo em ascensão. Superbike preta. Velocidade, técnica e determinação.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Links Rápidos</h4>
+                <a href="#sobre">Sobre o Piloto</a>
+                <a href="#galeria">Galeria</a>
+                <a href="#resultados">Resultados</a>
+                <a href="#patrocinio">Seja Patrocinador</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contato</h4>
+                <a href="mailto:diogo.camarao@racing.com">diogo.camarao@racing.com</a>
+                <a href="https://wa.me/5531999999999" target="_blank">(31) 99999-9999</a>
+                <a href="https://instagram.com/diogocamarao" target="_blank">@diogocamarao</a>
+            </div>
+            <div class="footer-section">
+                <h4>Patrocinadores</h4>
+                <p>Seja um dos primeiros parceiros nessa jornada de vitórias. Entre em contato e faça parte!</p>
+                <a href="#patrocinio" style="color: var(--vermelho); font-weight: 700;">Saiba Mais →</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Diogo Camarão Racing. Todos os direitos reservados.</p>
+            <p>Desenvolvido com paixão por velocidade 🏍️💨</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Toggle Mobile
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Fechar menu ao clicar em link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Fade-in animation on scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const elementInView = (el, offset = 100) => {
+            const elementTop = el.getBoundingClientRect().top;
+            return elementTop <= (window.innerHeight || document.documentElement.clientHeight) - offset;
+        };
+
+        const displayScrollElement = (element) => {
+            element.classList.add('visible');
+        };
+
+        const handleScrollAnimation = () => {
+            fadeElements.forEach((el) => {
+                if (elementInView(el, 100)) {
+                    displayScrollElement(el);
+                }
+            });
+        };
+
+        window.addEventListener('scroll', handleScrollAnimation);
+        handleScrollAnimation(); // Initial check
+
+        // Lightbox
+        function openLightbox(src) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            lightboxImg.src = src;
+            lightbox.classList.add('active');
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+        }
+
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nome = document.getElementById('nome').value;
+            const empresa = document.getElementById('empresa').value;
+            const email = document.getElementById('email').value;
+            const telefone = document.getElementById('telefone').value;
+            const mensagem = document.getElementById('mensagem').value;
+            
+            // Criar mensagem para WhatsApp
+            const texto = `*Nova Proposta de Patrocínio!*%0A%0A*Nome:* ${nome}%0A*Empresa:* ${empresa}%0A*Email:* ${email}%0A*Telefone:* ${telefone}%0A%0A*Mensagem:*%0A${mensagem}`;
+            
+            // Redirecionar para WhatsApp
+            window.open(`https://wa.me/5531999999999?text=${texto}`, '_blank');
+            
+            // Limpar formulário
+            this.reset();
+            
+            alert('✅ Obrigado! Sua mensagem será enviada via WhatsApp. Aguarde nossa resposta!');
+        });
+
+        // Smooth scroll para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html
